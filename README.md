@@ -59,3 +59,11 @@ A transaction may satisfy multiple risk conditions; in such cases, your function
   ]
 }
 ```
+
+
+Final challenge summary:
+Bug: _check_user_total_spend and _count_users_card look at all transactions for the user (past + future)
+
+Fix:
+- Added user_total_spend and user_cards as state dictionaries updated incrementally in the loop
+- _check_user_total_spend and _count_users_card now take those state dicts instead of scanning all transactions
